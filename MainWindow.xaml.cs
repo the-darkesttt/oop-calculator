@@ -1,13 +1,6 @@
-﻿using System.Text;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using Calculator.Models;
 
 namespace Calculator;
@@ -18,8 +11,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        UpdateDigitButtons();
-        UpdateModeButtons();
+        UpdateView();
     }
 
     // оновлює текст на дисплеї
@@ -89,10 +81,7 @@ public partial class MainWindow : Window
         var button = (Button)sender;
         var newBase = Enum.Parse<NumberBase>(button.Content.ToString()!, true);
         engine.ChangeBase(newBase);
-
-        UpdateDisplay();
-        UpdateDigitButtons();
-        UpdateModeButtons();
+        UpdateView();
     }
 
     // вмикає тільки ті кнопки, які можна використовувати в поточному режимі
@@ -155,5 +144,13 @@ public partial class MainWindow : Window
 
         UpdateDisplay();
         e.Handled = true;
+    }
+
+    // оновлює дисплей і стан усіх кнопок
+    private void UpdateView()
+    {
+        UpdateDisplay();
+        UpdateDigitButtons();
+        UpdateModeButtons();
     }
 }
