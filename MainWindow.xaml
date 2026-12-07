@@ -6,153 +6,168 @@
         xmlns:local="clr-namespace:Calculator"
         mc:Ignorable="d"
         Title="Calculator"
+        FontFamily="Cascadia Mono, Consolas"
+        Foreground="#2B2B2B"
         Width="560"
         Height="680"
         ResizeMode="CanMinimize"
         WindowStartupLocation="CenterScreen">
     <Grid Background="#B48CE6">
-        <Border Width="440"
-                Background="White"
-                Padding="24"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
+        <Grid Width="440"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center">
+            <Border Background="{StaticResource DarkBrush}"
+                    CornerRadius="14">
+                <Border.RenderTransform>
+                    <TranslateTransform X="14"
+                                        Y="14"/>
+                </Border.RenderTransform>
+            </Border>
+            <Border Background="White"
+                    BorderBrush="{StaticResource DarkBrush}"
+                    BorderThickness="2"
+                    CornerRadius="14"
+                    Padding="24">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                <Grid Grid.Row="0"
-                      Margin="0,0,0,14">
-                    <TextBlock Text="Calculator"
-                               FontSize="26"
-                               FontWeight="Bold"/>
-                    <TextBlock Text="RGR / 09"
-                               HorizontalAlignment="Right"
-                               VerticalAlignment="Center"/>
-                </Grid>
+                    <Grid Grid.Row="0"
+                          Margin="0,0,0,14">
+                        <TextBlock Text="Calculator"
+                                   FontSize="26"
+                                   FontWeight="Bold"/>
+                        <TextBlock Text="RGR / 09"
+                                   FontSize="12"
+                                   Foreground="#777777"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
 
-                <StackPanel Grid.Row="1"
-                            Orientation="Horizontal"
+                    <StackPanel Grid.Row="1"
+                                Orientation="Horizontal"
+                                Margin="0,0,0,12">
+                        <TextBlock Text="MODE"
+                                   FontSize="12"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,20,0"/>
+                        <Button x:Name="BtnDec"
+                                Content="DEC"
+                                Style="{StaticResource AccentButton}"
+                                FontSize="13"
+                                Width="80"
+                                Height="36"
+                                Margin="0,0,10,0"/>
+                        <Button x:Name="BtnBin"
+                                Content="BIN"
+                                Style="{StaticResource DarkButton}"
+                                FontSize="13"
+                                Width="80"
+                                Height="36"
+                                Margin="0,0,10,0"/>
+                        <Button x:Name="BtnHex"
+                                Content="HEX"
+                                Style="{StaticResource DarkButton}"
+                                FontSize="13"
+                                Width="80"
+                                Height="36"/>
+                    </StackPanel>
+
+                    <Border Grid.Row="2"
+                            Height="90"
+                            Background="#F7F7F7"
+                            BorderBrush="#CCCCCC"
+                            BorderThickness="2"
+                            CornerRadius="8"
+                            Padding="14"
                             Margin="0,0,0,12">
-                    <TextBlock Text="MODE"
-                               VerticalAlignment="Center"
-                               Margin="0,0,20,0"/>
-                    <Button x:Name="BtnDec"
-                            Content="DEC"
-                            Width="80"
-                            Height="36"
-                            Margin="0,0,10,0"/>
-                    <Button x:Name="BtnBin"
-                            Content="BIN"
-                            Width="80"
-                            Height="36"
-                            Margin="0,0,10,0"/>
-                    <Button x:Name="BtnHex"
-                            Content="HEX"
-                            Width="80"
-                            Height="36"/>
-                </StackPanel>
+                        <TextBlock x:Name="Display"
+                                   Text="0"
+                                   FontSize="36"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Center"/>
+                    </Border>
 
-                <Border Grid.Row="2"
-                        Height="90"
-                        BorderBrush="LightGray"
-                        BorderThickness="2"
-                        Padding="14"
-                        Margin="0,0,0,12">
-                    <TextBlock x:Name="Display"
-                               Text="0"
-                               FontSize="36"
-                               HorizontalAlignment="Right"
-                               VerticalAlignment="Center"/>
-                </Border>
+                    <UniformGrid Grid.Row="3"
+                                 Columns="6"
+                                 Height="40"
+                                 Margin="0,0,0,8">
+                        <Button x:Name="BtnA"
+                                Content="A"
+                                IsEnabled="False"/>
+                        <Button x:Name="BtnB"
+                                Content="B"
+                                IsEnabled="False"/>
+                        <Button x:Name="BtnC"
+                                Content="C"
+                                IsEnabled="False"/>
+                        <Button x:Name="BtnD"
+                                Content="D"
+                                IsEnabled="False"/>
+                        <Button x:Name="BtnE"
+                                Content="E"
+                                IsEnabled="False"/>
+                        <Button x:Name="BtnF"
+                                Content="F"
+                                IsEnabled="False"/>
+                    </UniformGrid>
 
-                <UniformGrid Grid.Row="3"
-                             Columns="6"
-                             Height="40"
-                             Margin="0,0,0,8">
-                    <Button x:Name="BtnA"
-                            Content="A"
-                            Margin="4"/>
-                    <Button x:Name="BtnB"
-                            Content="B"
-                            Margin="4"/>
-                    <Button x:Name="BtnC"
-                            Content="C"
-                            Margin="4"/>
-                    <Button x:Name="BtnD"
-                            Content="D"
-                            Margin="4"/>
-                    <Button x:Name="BtnE"
-                            Content="E"
-                            Margin="4"/>
-                    <Button x:Name="BtnF"
-                            Content="F"
-                            Margin="4"/>
-                </UniformGrid>
+                    <UniformGrid Grid.Row="4"
+                                 Rows="5"
+                                 Columns="4"
+                                 Height="300">
+                        <Button Content="C"
+                                Style="{StaticResource DarkButton}"/>
+                        <Button Content="⌫"
+                                Style="{StaticResource DarkButton}"/>
+                        <Button Content="1/x"
+                                Style="{StaticResource DarkButton}"/>
+                        <Button Content="÷"
+                                Style="{StaticResource DarkButton}"/>
 
-                <UniformGrid Grid.Row="4"
-                             Rows="5"
-                             Columns="4"
-                             Height="300">
-                    <Button Content="C"
-                            Margin="4"/>
-                    <Button Content="⌫"
-                            Margin="4"/>
-                    <Button Content="1/x"
-                            Margin="4"/>
-                    <Button Content="÷"
-                            Margin="4"/>
+                        <Button x:Name="Btn7"
+                                Content="7"/>
+                        <Button x:Name="Btn8"
+                                Content="8"/>
+                        <Button x:Name="Btn9"
+                                Content="9"/>
+                        <Button Content="×"
+                                Style="{StaticResource DarkButton}"/>
 
-                    <Button x:Name="Btn7"
-                            Content="7"
-                            Margin="4"/>
-                    <Button x:Name="Btn8"
-                            Content="8"
-                            Margin="4"/>
-                    <Button x:Name="Btn9"
-                            Content="9"
-                            Margin="4"/>
-                    <Button Content="×"
-                            Margin="4"/>
+                        <Button x:Name="Btn4"
+                                Content="4"/>
+                        <Button x:Name="Btn5"
+                                Content="5"/>
+                        <Button x:Name="Btn6"
+                                Content="6"/>
+                        <Button Content="−"
+                                Style="{StaticResource DarkButton}"/>
 
-                    <Button x:Name="Btn4"
-                            Content="4"
-                            Margin="4"/>
-                    <Button x:Name="Btn5"
-                            Content="5"
-                            Margin="4"/>
-                    <Button x:Name="Btn6"
-                            Content="6"
-                            Margin="4"/>
-                    <Button Content="−"
-                            Margin="4"/>
+                        <Button Content="1"/>
+                        <Button x:Name="Btn2"
+                                Content="2"/>
+                        <Button x:Name="Btn3"
+                                Content="3"/>
+                        <Button Content="+"/>
 
-                    <Button Content="1"
-                            Margin="4"/>
-                    <Button x:Name="Btn2"
-                            Content="2"
-                            Margin="4"/>
-                    <Button x:Name="Btn3"
-                            Content="3"
-                            Margin="4"/>
-                    <Button Content="+"
-                            Margin="4"/>
-
-                    <Button Content="±"
-                            Margin="4"/>
-                    <Button Content="0"
-                            Margin="4"/>
-                    <Button x:Name="BtnDot"
-                            Content="."
-                            Margin="4"/>
-                    <Button Content="="
-                            Margin="4"/>
-                </UniformGrid>
-            </Grid>
-        </Border>
+                        <Button Content="±"
+                                Style="{StaticResource DarkButton}"/>
+                        <Button Content="0"
+                                Style="{StaticResource DarkButton}"/>
+                        <Button x:Name="BtnDot"
+                                Content="."
+                                Style="{StaticResource DarkButton}"/>
+                        <Button Content="="
+                                Style="{StaticResource AccentButton}"/>
+                    </UniformGrid>
+                </Grid>
+            </Border>
+        </Grid>
     </Grid>
 </Window>
