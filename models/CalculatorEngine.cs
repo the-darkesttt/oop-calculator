@@ -20,6 +20,8 @@ public class CalculatorEngine
     // поточне число з дисплея
     private double CurrentValue => BaseConverter.FromText(input, Base);
 
+    private bool operationJustSet = false;
+
     // показує результат обчислення на дисплеї
     private void ShowResult(double value)
     {
@@ -38,7 +40,7 @@ public class CalculatorEngine
     // запам'ятовує операцію. якщо попередня ще не виконана, спочатку виконує її
     public void SetOperation(string symbol)
     {
-        if (pendingOperation != null && !startNewInput)
+        if (pendingOperation != null && !operationJustSet)
             Calculate();
 
         if (hasError)
@@ -47,6 +49,7 @@ public class CalculatorEngine
         storedValue = CurrentValue;
         pendingOperation = Operation.FromSymbol(symbol);
         startNewInput = true;
+        operationJustSet = true;
     }
 
     // виконує відкладену операцію (кнопка =)
@@ -73,6 +76,7 @@ public class CalculatorEngine
     {
         if (hasError)
             Clear();
+        operationJustSet = false;
 
         if (startNewInput || input == "0")
         {
@@ -90,6 +94,7 @@ public class CalculatorEngine
     {
         if (hasError)
             Clear();
+        operationJustSet = false;
 
         if (startNewInput)
         {
@@ -99,6 +104,33 @@ public class CalculatorEngine
 
         if (!input.Contains('.'))
             input += ".";
+    }
+
+    // обчислює 1/x для поточного числа
+    public void Reciprocal()
+    {
+        if (hasError)
+            return;
+
+        double value = CurrentValue;
+        if (value == 0)
+        {
+            ShowError();
+            return;
+        }
+
+        ShowResult(1 / value);
+        operationJustSet = false;
+    }
+
+    // змінює знак поточного числа
+    public void Negate()
+    {
+        if (hasError || CurrentValue == 0)
+            return;
+
+        input = input.StartsWith("-") ? input.Substring(1) : "-" + input;
+        operationJustSet = false;
     }
 
     // видаляє останній введений символ
@@ -120,5 +152,6 @@ public class CalculatorEngine
         pendingOperation = null;
         startNewInput = false;
         hasError = false;
+        operationJustSet = false;
     }
 }

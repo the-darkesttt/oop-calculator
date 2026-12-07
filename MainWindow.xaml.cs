@@ -66,4 +66,18 @@ public partial class MainWindow : Window
         engine.Calculate();
         UpdateDisplay();
     }
+
+    // натискання на 1/x
+    private void Reciprocal_Click(object sender, RoutedEventArgs e)
+    {
+        engine.Reciprocal();
+        UpdateDisplay();
+    }
+
+    // натискання на ±
+    private void Negate_Click(object sender, RoutedEventArgs e)
+    {
+        engine.Negate();
+        UpdateDisplay();
+    }
 }

@@ -135,6 +135,7 @@
                                                         Click="Backspace_Click"
                                                         Style="{StaticResource DarkButton}"/>
                                                 <Button Content="1/x"
+                                                        Click="Reciprocal_Click"
                                                         Style="{StaticResource DarkButton}"/>
                                                 <Button Content="÷"
                                                         Click="Operation_Click"
@@ -179,6 +180,7 @@
                                                         Style="{StaticResource DarkButton}"/>
 
                                                 <Button Content="±"
+                                                        Click="Negate_Click"
                                                         Style="{StaticResource DarkButton}"/>
                                                 <Button Content="0"
                                                         Click="Digit_Click"
