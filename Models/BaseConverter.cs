@@ -2,14 +2,6 @@ using System.Globalization;
 
 namespace Calculator.Models;
 
-// режими роботи калькулятора, значення = основа системи числення
-public enum NumberBase
-{
-    Dec = 10,
-    Bin = 2,
-    Hex = 16
-}
-
 // переведення чисел між десятковою, двійковою та шістнадцятковою системами
 public static class BaseConverter
 {
