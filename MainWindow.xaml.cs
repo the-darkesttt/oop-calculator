@@ -14,8 +14,41 @@ namespace Calculator;
 
 public partial class MainWindow : Window
 {
+    private readonly CalculatorEngine engine = new CalculatorEngine();
     public MainWindow()
     {
         InitializeComponent();
+    }
+
+    // оновлює текст на дисплеї
+    private void UpdateDisplay() => Display.Text = engine.DisplayText;
+
+    // натискання на цифру 0-9 або літеру A-F
+    private void Digit_Click(object sender, RoutedEventArgs e)
+    {
+        var button = (Button)sender;
+        engine.InputDigit(button.Content.ToString()!);
+        UpdateDisplay();
+    }
+
+    // натискання на крапку
+    private void Dot_Click(object sender, RoutedEventArgs e)
+    {
+        engine.InputDot();
+        UpdateDisplay();
+    }
+
+    // натискання на ⌫
+    private void Backspace_Click(object sender, RoutedEventArgs e)
+    {
+        engine.Backspace();
+        UpdateDisplay();
+    }
+
+    // натискання на C
+    private void Clear_Click(object sender, RoutedEventArgs e)
+    {
+        engine.Clear();
+        UpdateDisplay();
     }
 }

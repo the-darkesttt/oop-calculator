@@ -100,21 +100,27 @@
                                                      Margin="0,0,0,8">
                                                 <Button x:Name="BtnA"
                                                         Content="A"
+                                                        Click="Digit_Click"
                                                         IsEnabled="False"/>
                                                 <Button x:Name="BtnB"
                                                         Content="B"
+                                                        Click="Digit_Click"
                                                         IsEnabled="False"/>
                                                 <Button x:Name="BtnC"
                                                         Content="C"
+                                                        Click="Digit_Click"
                                                         IsEnabled="False"/>
                                                 <Button x:Name="BtnD"
                                                         Content="D"
+                                                        Click="Digit_Click"
                                                         IsEnabled="False"/>
                                                 <Button x:Name="BtnE"
                                                         Content="E"
+                                                        Click="Digit_Click"
                                                         IsEnabled="False"/>
                                                 <Button x:Name="BtnF"
                                                         Content="F"
+                                                        Click="Digit_Click"
                                                         IsEnabled="False"/>
                                         </UniformGrid>
 
@@ -123,8 +129,10 @@
                                                      Columns="4"
                                                      Height="300">
                                                 <Button Content="C"
+                                                        Click="Clear_Click"
                                                         Style="{StaticResource DarkButton}"/>
                                                 <Button Content="⌫"
+                                                        Click="Backspace_Click"
                                                         Style="{StaticResource DarkButton}"/>
                                                 <Button Content="1/x"
                                                         Style="{StaticResource DarkButton}"/>
@@ -132,36 +140,48 @@
                                                         Style="{StaticResource DarkButton}"/>
 
                                                 <Button x:Name="Btn7"
-                                                        Content="7"/>
+                                                        Content="7"
+                                                        Click="Digit_Click"/>
                                                 <Button x:Name="Btn8"
-                                                        Content="8"/>
+                                                        Content="8"
+                                                        Click="Digit_Click"/>
                                                 <Button x:Name="Btn9"
-                                                        Content="9"/>
+                                                        Content="9"
+                                                        Click="Digit_Click"/>
                                                 <Button Content="x"
                                                         Style="{StaticResource DarkButton}"/>
 
                                                 <Button x:Name="Btn4"
-                                                        Content="4"/>
+                                                        Content="4"
+                                                        Click="Digit_Click"/>
                                                 <Button x:Name="Btn5"
-                                                        Content="5"/>
+                                                        Content="5"
+                                                        Click="Digit_Click"/>
                                                 <Button x:Name="Btn6"
-                                                        Content="6"/>
+                                                        Content="6"
+                                                        Click="Digit_Click"/>
                                                 <Button Content="-"
                                                         Style="{StaticResource DarkButton}"/>
 
-                                                <Button Content="1"/>
+                                                <Button Content="1"
+                                                        Click="Digit_Click"/>
                                                 <Button x:Name="Btn2"
-                                                        Content="2"/>
+                                                        Content="2"
+                                                        Click="Digit_Click"/>
                                                 <Button x:Name="Btn3"
-                                                        Content="3"/>
-                                                <Button Content="+"/>
+                                                        Content="3"
+                                                        Click="Digit_Click"/>
+                                                <Button Content="+"
+                                                        Style="{StaticResource DarkButton}"/>
 
                                                 <Button Content="±"
                                                         Style="{StaticResource DarkButton}"/>
                                                 <Button Content="0"
+                                                        Click="Digit_Click"
                                                         Style="{StaticResource DarkButton}"/>
                                                 <Button x:Name="BtnDot"
                                                         Content="."
+                                                        Click="Dot_Click"
                                                         Style="{StaticResource DarkButton}"/>
                                                 <Button Content="="
                                                         Style="{StaticResource AccentButton}"/>
