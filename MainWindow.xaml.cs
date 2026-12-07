@@ -139,10 +139,10 @@ public partial class MainWindow : Window
         bool shift = Keyboard.Modifiers == ModifierKeys.Shift;
 
         if (shift && e.Key == Key.OemPlus) engine.SetOperation("+");
-        else if (shift && e.Key == Key.D8) engine.SetOperation("×");
+        else if (shift && e.Key == Key.D8) engine.SetOperation("x");
         else if (e.Key == Key.Add) engine.SetOperation("+");
-        else if (e.Key is Key.Subtract or Key.OemMinus) engine.SetOperation("−");
-        else if (e.Key == Key.Multiply) engine.SetOperation("×");
+        else if (e.Key is Key.Subtract or Key.OemMinus) engine.SetOperation("-");
+        else if (e.Key == Key.Multiply) engine.SetOperation("x");
         else if (e.Key is Key.Divide or Key.OemQuestion) engine.SetOperation("÷");
         else if (e.Key is Key.Enter or Key.OemPlus) engine.Calculate();
         else if (e.Key is Key.Decimal or Key.OemPeriod) engine.InputDot();
