@@ -137,6 +137,7 @@
                                                 <Button Content="1/x"
                                                         Style="{StaticResource DarkButton}"/>
                                                 <Button Content="÷"
+                                                        Click="Operation_Click"
                                                         Style="{StaticResource DarkButton}"/>
 
                                                 <Button x:Name="Btn7"
@@ -149,6 +150,7 @@
                                                         Content="9"
                                                         Click="Digit_Click"/>
                                                 <Button Content="x"
+                                                        Click="Operation_Click"
                                                         Style="{StaticResource DarkButton}"/>
 
                                                 <Button x:Name="Btn4"
@@ -161,6 +163,7 @@
                                                         Content="6"
                                                         Click="Digit_Click"/>
                                                 <Button Content="-"
+                                                        Click="Operation_Click"
                                                         Style="{StaticResource DarkButton}"/>
 
                                                 <Button Content="1"
@@ -172,6 +175,7 @@
                                                         Content="3"
                                                         Click="Digit_Click"/>
                                                 <Button Content="+"
+                                                        Click="Operation_Click"
                                                         Style="{StaticResource DarkButton}"/>
 
                                                 <Button Content="±"
@@ -184,6 +188,7 @@
                                                         Click="Dot_Click"
                                                         Style="{StaticResource DarkButton}"/>
                                                 <Button Content="="
+                                                        Click="Equals_Click"
                                                         Style="{StaticResource AccentButton}"/>
                                         </UniformGrid>
                                 </Grid>

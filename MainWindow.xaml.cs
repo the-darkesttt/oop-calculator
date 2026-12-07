@@ -51,4 +51,19 @@ public partial class MainWindow : Window
         engine.Clear();
         UpdateDisplay();
     }
+
+    // натискання на +, -, x, ÷
+    private void Operation_Click(object sender, RoutedEventArgs e)
+    {
+        var button = (Button)sender;
+        engine.SetOperation(button.Content.ToString()!);
+        UpdateDisplay();
+    }
+
+    // натискання на =
+    private void Equals_Click(object sender, RoutedEventArgs e)
+    {
+        engine.Calculate();
+        UpdateDisplay();
+    }
 }
