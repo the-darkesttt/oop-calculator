@@ -4,12 +4,14 @@ namespace Calculator.Models;
 public class CalculatorEngine
 {
     private const int MaxLength = 15;
+    private const string ErrorText = "Error";
 
     private string input = "0";
-    private bool startNewInput = false;
-
     private double storedValue = 0;
     private Operation? pendingOperation = null;
+
+    private bool startNewInput = false;
+    private bool operationJustSet = false;
     private bool hasError = false;
 
     public NumberBase Base { get; private set; } = NumberBase.Dec;
@@ -20,35 +22,50 @@ public class CalculatorEngine
     // поточне число з дисплея
     private double CurrentValue => BaseConverter.FromText(input, Base);
 
-    private bool operationJustSet = false;
-
-    // перевіряє, чи можна ввести таку цифру в поточній системі числення
-    private bool IsDigitAllowed(string digit) => Convert.ToInt32(digit, 16) < (int)Base;
-
-    // перевіряє, чи можна показати число в поточній системі числення
-    private bool CanDisplay(double value) =>
-        !double.IsInfinity(value) && !double.IsNaN(value) &&
-        (Base == NumberBase.Dec || Math.Abs(value) < long.MaxValue);
-
-    // показує результат обчислення на дисплеї
-    private void ShowResult(double value)
+    // додає цифру в кінець числа
+    public void InputDigit(string digit)
     {
-        if (!CanDisplay(value))
-        {
-            ShowError();
+        if (!IsDigitAllowed(digit))
             return;
-        }
 
-        input = BaseConverter.ToText(value, Base);
-        startNewInput = true;
+        PrepareInput();
+        if (input == "0")
+            input = digit;
+        else if (input.Length < MaxLength)
+            input += digit;
     }
 
-    // показує помилку, після неї можна тільки почати заново
-    private void ShowError()
+    // додає десяткову крапку, якщо її ще немає
+    public void InputDot()
     {
-        input = "Error";
-        hasError = true;
+        if (Base != NumberBase.Dec)
+            return;
+
+        PrepareInput();
+        if (!input.Contains('.'))
+            input += ".";
+    }
+
+    // видаляє останній введений символ
+    public void Backspace()
+    {
+        if (startNewInput || hasError)
+            return;
+
+        input = input.Length > 1 ? input.Substring(0, input.Length - 1) : "0";
+        if (input == "-" || input == "-0")
+            input = "0";
+    }
+
+    // стирає все і починає заново
+    public void Clear()
+    {
+        input = "0";
+        storedValue = 0;
         pendingOperation = null;
+        startNewInput = false;
+        operationJustSet = false;
+        hasError = false;
     }
 
     // запам'ятовує операцію. якщо попередня ще не виконана, спочатку виконує її
@@ -83,45 +100,6 @@ public class CalculatorEngine
         }
 
         pendingOperation = null;
-    }
-
-    // додає цифру в кінець числа
-    public void InputDigit(string digit)
-    {
-        if (!IsDigitAllowed(digit))
-            return;
-        if (hasError)
-            Clear();
-        operationJustSet = false;
-
-        if (startNewInput || input == "0")
-        {
-            input = digit;
-            startNewInput = false;
-        }
-        else if (input.Length < MaxLength)
-        {
-            input += digit;
-        }
-    }
-
-    // додає десяткову крапку, якщо її ще немає
-    public void InputDot()
-    {
-        if (Base != NumberBase.Dec)
-            return;
-        if (hasError)
-            Clear();
-        operationJustSet = false;
-
-        if (startNewInput)
-        {
-            input = "0";
-            startNewInput = false;
-        }
-
-        if (!input.Contains('.'))
-            input += ".";
     }
 
     // обчислює 1/x для поточного числа
@@ -169,25 +147,47 @@ public class CalculatorEngine
         input = BaseConverter.ToText(value, Base);
     }
 
-    // видаляє останній введений символ
-    public void Backspace()
+    // готує дисплей до вводу: скидає помилку і починає нове число, якщо треба
+    private void PrepareInput()
     {
-        if (startNewInput || hasError)
-            return;
+        if (hasError)
+            Clear();
 
-        input = input.Length > 1 ? input.Substring(0, input.Length - 1) : "0";
-        if (input == "-" || input == "-0")
+        if (startNewInput)
+        {
             input = "0";
+            startNewInput = false;
+        }
+
+        operationJustSet = false;
     }
 
-    // стирає все і починає заново
-    public void Clear()
+    // перевіряє, чи можна ввести таку цифру в поточній системі числення
+    private bool IsDigitAllowed(string digit) => Convert.ToInt32(digit, 16) < (int)Base;
+
+    // перевіряє, чи можна показати число в поточній системі числення
+    private bool CanDisplay(double value) =>
+        !double.IsInfinity(value) && !double.IsNaN(value) &&
+        (Base == NumberBase.Dec || Math.Abs(value) < long.MaxValue);
+
+    // показує результат обчислення на дисплеї
+    private void ShowResult(double value)
     {
-        input = "0";
-        storedValue = 0;
+        if (!CanDisplay(value))
+        {
+            ShowError();
+            return;
+        }
+
+        input = BaseConverter.ToText(value, Base);
+        startNewInput = true;
+    }
+
+    // показує помилку, після неї можна тільки почати заново
+    private void ShowError()
+    {
+        input = ErrorText;
+        hasError = true;
         pendingOperation = null;
-        startNewInput = false;
-        hasError = false;
-        operationJustSet = false;
     }
 }
