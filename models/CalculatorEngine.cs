@@ -133,6 +133,17 @@ public class CalculatorEngine
         operationJustSet = false;
     }
 
+    // перемикає систему числення, поточне число переводиться в нову систему
+    public void ChangeBase(NumberBase newBase)
+    {
+        if (hasError)
+            Clear();
+
+        double value = CurrentValue;
+        Base = newBase;
+        input = BaseConverter.ToText(value, Base);
+    }
+
     // видаляє останній введений символ
     public void Backspace()
     {

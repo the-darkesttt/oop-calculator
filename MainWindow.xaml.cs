@@ -18,6 +18,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        UpdateDigitButtons();
+        UpdateModeButtons();
     }
 
     // оновлює текст на дисплеї
@@ -79,5 +81,43 @@ public partial class MainWindow : Window
     {
         engine.Negate();
         UpdateDisplay();
+    }
+
+    // натискання на DEC, BIN або HEX
+    private void Mode_Click(object sender, RoutedEventArgs e)
+    {
+        var button = (Button)sender;
+        var newBase = Enum.Parse<NumberBase>(button.Content.ToString()!, true);
+        engine.ChangeBase(newBase);
+
+        UpdateDisplay();
+        UpdateDigitButtons();
+        UpdateModeButtons();
+    }
+
+    // вмикає тільки ті кнопки, які можна використовувати в поточному режимі
+    private void UpdateDigitButtons()
+    {
+        bool isBin = engine.Base == NumberBase.Bin;
+        bool isHex = engine.Base == NumberBase.Hex;
+
+        foreach (var button in new[] { Btn2, Btn3, Btn4, Btn5, Btn6, Btn7, Btn8, Btn9 })
+            button.IsEnabled = !isBin;
+
+        foreach (var button in new[] { BtnA, BtnB, BtnC, BtnD, BtnE, BtnF })
+            button.IsEnabled = isHex;
+
+        BtnDot.IsEnabled = engine.Base == NumberBase.Dec;
+    }
+
+    // підсвічує кнопку поточного режиму
+    private void UpdateModeButtons()
+    {
+        var accent = (Style)FindResource("AccentButton");
+        var dark = (Style)FindResource("DarkButton");
+
+        BtnDec.Style = engine.Base == NumberBase.Dec ? accent : dark;
+        BtnBin.Style = engine.Base == NumberBase.Bin ? accent : dark;
+        BtnHex.Style = engine.Base == NumberBase.Hex ? accent : dark;
     }
 }
