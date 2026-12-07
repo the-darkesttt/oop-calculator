@@ -6,6 +6,7 @@
         xmlns:local="clr-namespace:Calculator"
         mc:Ignorable="d"
         Title="Calculator"
+        KeyDown="Window_KeyDown"
         FontFamily="Cascadia Mono, Consolas"
         Foreground="#2B2B2B"
         Width="560"

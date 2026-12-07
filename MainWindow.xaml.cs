@@ -120,4 +120,40 @@ public partial class MainWindow : Window
         BtnBin.Style = engine.Base == NumberBase.Bin ? accent : dark;
         BtnHex.Style = engine.Base == NumberBase.Hex ? accent : dark;
     }
+
+    // визначає, яка цифра відповідає натиснутій клавіші
+    private static string? KeyToDigit(Key key)
+    {
+        if (key >= Key.D0 && key <= Key.D9)
+            return (key - Key.D0).ToString();
+        if (key >= Key.NumPad0 && key <= Key.NumPad9)
+            return (key - Key.NumPad0).ToString();
+        if (key >= Key.A && key <= Key.F)
+            return key.ToString();
+        return null;
+    }
+
+    // обробка натискань клавіатури
+    private void Window_KeyDown(object sender, KeyEventArgs e)
+    {
+        bool shift = Keyboard.Modifiers == ModifierKeys.Shift;
+
+        if (shift && e.Key == Key.OemPlus) engine.SetOperation("+");
+        else if (shift && e.Key == Key.D8) engine.SetOperation("×");
+        else if (e.Key == Key.Add) engine.SetOperation("+");
+        else if (e.Key is Key.Subtract or Key.OemMinus) engine.SetOperation("−");
+        else if (e.Key == Key.Multiply) engine.SetOperation("×");
+        else if (e.Key is Key.Divide or Key.OemQuestion) engine.SetOperation("÷");
+        else if (e.Key is Key.Enter or Key.OemPlus) engine.Calculate();
+        else if (e.Key is Key.Decimal or Key.OemPeriod) engine.InputDot();
+        else if (e.Key == Key.Back) engine.Backspace();
+        else if (e.Key is Key.Escape or Key.Delete) engine.Clear();
+        else if (e.Key == Key.R) engine.Reciprocal();
+        else if (e.Key == Key.F9) engine.Negate();
+        else if (KeyToDigit(e.Key) is string digit) engine.InputDigit(digit);
+        else return;
+
+        UpdateDisplay();
+        e.Handled = true;
+    }
 }

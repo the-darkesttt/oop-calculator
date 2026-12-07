@@ -22,6 +22,9 @@ public class CalculatorEngine
 
     private bool operationJustSet = false;
 
+    // перевіряє, чи можна ввести таку цифру в поточній системі числення
+    private bool IsDigitAllowed(string digit) => Convert.ToInt32(digit, 16) < (int)Base;
+
     // показує результат обчислення на дисплеї
     private void ShowResult(double value)
     {
@@ -74,6 +77,8 @@ public class CalculatorEngine
     // додає цифру в кінець числа
     public void InputDigit(string digit)
     {
+        if (!IsDigitAllowed(digit))
+            return;
         if (hasError)
             Clear();
         operationJustSet = false;
@@ -92,6 +97,8 @@ public class CalculatorEngine
     // додає десяткову крапку, якщо її ще немає
     public void InputDot()
     {
+        if (Base != NumberBase.Dec)
+            return;
         if (hasError)
             Clear();
         operationJustSet = false;
