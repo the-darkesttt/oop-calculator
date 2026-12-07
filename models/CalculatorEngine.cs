@@ -3,7 +3,7 @@ namespace Calculator.Models;
 // основна логіка калькулятора: зберігає введене число і виконує дії
 public class CalculatorEngine
 {
-    private const int MaxLength = 16;
+    private const int MaxLength = 15;
 
     private string input = "0";
     private bool startNewInput = false;
@@ -25,9 +25,20 @@ public class CalculatorEngine
     // перевіряє, чи можна ввести таку цифру в поточній системі числення
     private bool IsDigitAllowed(string digit) => Convert.ToInt32(digit, 16) < (int)Base;
 
+    // перевіряє, чи можна показати число в поточній системі числення
+    private bool CanDisplay(double value) =>
+        !double.IsInfinity(value) && !double.IsNaN(value) &&
+        (Base == NumberBase.Dec || Math.Abs(value) < long.MaxValue);
+
     // показує результат обчислення на дисплеї
     private void ShowResult(double value)
     {
+        if (!CanDisplay(value))
+        {
+            ShowError();
+            return;
+        }
+
         input = BaseConverter.ToText(value, Base);
         startNewInput = true;
     }
@@ -148,6 +159,13 @@ public class CalculatorEngine
 
         double value = CurrentValue;
         Base = newBase;
+
+        if (!CanDisplay(value))
+        {
+            ShowError();
+            return;
+        }
+
         input = BaseConverter.ToText(value, Base);
     }
 
@@ -158,7 +176,7 @@ public class CalculatorEngine
             return;
 
         input = input.Length > 1 ? input.Substring(0, input.Length - 1) : "0";
-        if (input == "-")
+        if (input == "-" || input == "-0")
             input = "0";
     }
 
