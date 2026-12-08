@@ -30,3 +30,7 @@
 - `Models/CalculatorEngine.cs` - логіка калькулятора
 - `MainWindow.xaml`, `MainWindow.xaml.cs` - інтерфейс
 - `App.xaml` - стилі
+- 
+## Інтерфейс
+
+![Інтерфейс калькулятора](docs/screens/2.png)
